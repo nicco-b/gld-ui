@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLDN UI — Components</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/gldn.css">
+</head>
+<body>
+<div class="g-page">
+
+<div class="g-fill">
+  <div class="g-sp"></div>
+  <div class="g-row t-sys">GLDN UI</div>
+  <div class="g-row-2 t-title">Component Reference</div>
+  <div class="g-row t-sub">Every component in isolation</div>
+  <div class="g-sp"></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ BADGES ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">i</span>
+  <span class="t-section">Badges</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">badge-key + badge-val</div>
+  <div class="g-row gap-sm">
+    <span class="badge-key">INCOME</span>
+    <span class="badge-val">$7,924.60</span>
+  </div>
+  <div class="g-row gap-sm">
+    <span class="badge-key">CASH FLOW</span>
+    <span class="badge-val">March 2026</span>
+  </div>
+  <div class="g-row gap-sm">
+    <span class="badge-key">DAILY KWH</span>
+    <span class="badge-val">Meter 71401436</span>
+    <span class="t-note" style="margin-left:auto;">trailing note</span>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ STATUS TAGS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">ii</span>
+  <span class="t-section">Status Tags</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">tag-ok / tag-warn / tag-alert</div>
+  <div class="g-row gap-lg">
+    <span class="tag-ok">Nominal</span>
+    <span class="tag-warn">Warning</span>
+    <span class="tag-alert">Critical</span>
+  </div>
+  <div class="g-row t-th">In context (table row)</div>
+  <div class="g-cols g-cols-3 t-td"><div>03-19</div><div>Sourdough starter feed</div><div class="end tag-ok">Done</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-20</div><div>Oil change</div><div class="end tag-warn">Due</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-21</div><div>Rent payment</div><div class="end tag-alert">Late</div></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ BEACON ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">iii</span>
+  <span class="t-section">Beacon</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">beacon-dot (pulsing green)</div>
+  <div class="g-row gap-sm" style="font-size:var(--fs-sm);">
+    <div class="beacon-dot"></div>
+    <span class="c-ink4" style="letter-spacing:.1em;text-transform:uppercase">Status</span>
+    <span class="c-ink3">polaris online</span>
+    <span class="c-ink5">&middot;</span>
+    <span class="c-ink3">RTL-SDR active</span>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ KPI STRIPS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">iv</span>
+  <span class="t-section">KPI Strips</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">g-kpi (4 columns, 3 rows tall)</div>
+  <div class="g-kpi">
+    <div><div class="t-kl">Revenue</div><div class="t-kv c-green">$7,924<span class="t-unit">.60</span></div><div class="t-ks">15 entries</div></div>
+    <div><div class="t-kl">Fixed</div><div class="t-kv">$3,252<span class="t-unit">.00</span></div><div class="t-ks">6 bills</div></div>
+    <div><div class="t-kl">Variable</div><div class="t-kv">$2,394<span class="t-unit">.75</span></div><div class="t-ks">35 txns</div></div>
+    <div><div class="t-kl">Net</div><div class="t-kv c-green">+$2,277<span class="t-unit">.85</span></div><div class="t-ks">&nbsp;</div></div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">g-kpi-3 (3 columns)</div>
+  <div class="g-kpi g-kpi-3">
+    <div><div class="t-kl">Avg Daily</div><div class="t-kv">25.3<span class="t-unit"> kWh</span></div><div class="t-ks">3 full days</div></div>
+    <div><div class="t-kl">Peak</div><div class="t-kv c-red">30.8<span class="t-unit"> kWh</span></div><div class="t-ks">Mar 30</div></div>
+    <div><div class="t-kl">Readings</div><div class="t-kv">1,354</div><div class="t-ks">since Mar 28</div></div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ BAR CHART ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">v</span>
+  <span class="t-section">Bar Chart Rows</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">g-bar-row + g-bar / g-bar.peak</div>
+  <div class="g-bar-row t-td"><span>Mon</span><div><div class="g-bar" style="width:40%"></div></div><span class="end c-ink4">12.4</span></div>
+  <div class="g-bar-row t-td"><span>Tue</span><div><div class="g-bar" style="width:60%"></div></div><span class="end amt">18.5</span></div>
+  <div class="g-bar-row t-td"><span>Wed</span><div><div class="g-bar" style="width:80%"></div></div><span class="end amt">24.8</span></div>
+  <div class="g-bar-row t-td"><span>Thu</span><div><div class="g-bar peak" style="width:100%"></div></div><span class="end amt al">30.8</span></div>
+  <div class="g-bar-row t-td"><span>Fri</span><div><div class="g-bar" style="width:55%;opacity:.15"></div></div><span class="end c-ink4">17.0*</span></div>
+  <div class="g-row t-note">* partial day</div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ TABLES ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">vi</span>
+  <span class="t-section">Tables</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">g-cols-3 (date / description / amount)</div>
+  <div class="g-cols g-cols-3 t-th"><div>Date</div><div>Source</div><div class="end">Amount</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-06</div><div>Kumquat paycheck</div><div class="end amt in">+$1,900.00</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-20</div><div>Federal tax return</div><div class="end amt in">+$2,500.00</div></div>
+  <div class="g-cols g-cols-3 t-tot"><div></div><div>Total</div><div class="end amt in">+$4,400.00</div></div>
+</div>
+
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">g-cols-cat (category / count / total)</div>
+  <div class="g-cols g-cols-cat t-th"><div>Category</div><div class="end">Entries</div><div class="end">Total</div></div>
+  <div class="g-cols g-cols-cat t-td"><div>4Runner</div><div class="end">11</div><div class="end amt">$1,462.85</div></div>
+  <div class="g-cols g-cols-cat t-td"><div>Personal</div><div class="end">7</div><div class="end amt">$477.25</div></div>
+  <div class="g-cols g-cols-cat t-tot"><div>Total</div><div class="end">18</div><div class="end amt">$1,940.10</div></div>
+</div>
+
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">Spread rows (label + amount)</div>
+  <div class="g-row spread t-td"><span>Rent</span><span class="amt">$2,250.00</span></div>
+  <div class="g-row spread t-td"><span>Car Payment</span><span class="amt">$661.00</span></div>
+  <div class="g-row spread t-tot"><span>Total</span><span>$2,911.00</span></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ SPLIT LAYOUT ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">vii</span>
+  <span class="t-section">Split Layout</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">g-split (2-column)</div>
+  <div class="g-split">
+    <div>
+      <div class="g-row t-domain">4Runner</div>
+      <div class="g-row spread t-td"><span>Squadron Pro lights</span><span class="c-ink4" style="font-size:var(--fs-sm)">$415</span></div>
+      <div class="g-row spread t-td"><span>Crossbars</span><span class="c-ink4" style="font-size:var(--fs-sm)">$355</span></div>
+    </div>
+    <div>
+      <div class="g-row t-domain">Coffee</div>
+      <div class="g-row spread t-td"><span>Dune Coffee</span><span class="c-ink4" style="font-size:var(--fs-sm)">$12.50</span></div>
+      <div class="g-row spread t-td"><span>Kumquat DTLA</span><span class="c-ink4" style="font-size:var(--fs-sm)">$10.40</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ AMOUNTS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">viii</span>
+  <span class="t-section">Amount Styles</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">amt / amt.in / amt.al</div>
+  <div class="g-row gap-lg">
+    <span class="amt">$1,234.56</span>
+    <span class="amt in">+$1,234.56</span>
+    <span class="amt al">-$1,234.56</span>
+  </div>
+  <div class="g-row t-th">Color utilities</div>
+  <div class="g-row gap-lg">
+    <span class="c-amber">c-amber</span>
+    <span class="c-green">c-green</span>
+    <span class="c-red">c-red</span>
+    <span class="c-ink1">c-ink1</span>
+    <span class="c-ink2">c-ink2</span>
+    <span class="c-ink3">c-ink3</span>
+    <span class="c-ink4">c-ink4</span>
+    <span class="c-ink5">c-ink5</span>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+<div class="g-row spread t-note"><span>GLDN UI &mdash; Component Reference</span><span>v1.0</span></div>
+<div class="g-sp"></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/*
+ * GLDN UI — Typography
+ *
+ * Text style classes. Grid-integrated — every class
+ * sets line-height to var(--g) so text centers in
+ * grid rows without any manual tuning.
+ *
+ * Applied to .g-row, .g-cols children, or inline spans.
+ */
+
+/* System label (e.g. "GLDN Ops") */
+.t-sys {
+  font-size: var(--fs-xs);
+  line-height: var(--g);
+  letter-spacing: var(--ls-xwide);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* Page title — lives in .g-row-2 (2 cells) */
+.t-title {
+  font-family: var(--font-label);
+  font-size: var(--fs-2xl);
+  line-height: calc(var(--g) * 2);
+  font-weight: 400;
+  color: var(--ink-1);
+}
+
+/* Subtitle / period */
+.t-sub {
+  font-size: var(--fs-md);
+  line-height: var(--g);
+  color: var(--ink-3);
+}
+
+/* Section header label */
+.t-section {
+  font-size: var(--fs-sm);
+  line-height: var(--g);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-amber);
+}
+
+/* Section number (italic serif) */
+.t-num {
+  font-family: var(--font-label);
+  font-size: var(--fs-xl);
+  line-height: var(--g);
+  font-style: italic;
+  color: var(--ink-5);
+}
+
+/* Table header */
+.t-th {
+  font-size: var(--fs-xs);
+  line-height: var(--g);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* Table data */
+.t-td {
+  line-height: var(--g);
+  color: var(--ink-2);
+}
+
+/* Total row */
+.t-tot {
+  line-height: var(--g);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+/* Metadata key */
+.t-meta {
+  font-size: var(--fs-sm);
+  line-height: var(--g);
+  color: var(--ink-4);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+}
+
+/* Metadata value */
+.t-meta-val {
+  color: var(--c-amber);
+  margin-left: 6px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Note / footnote */
+.t-note {
+  font-size: var(--fs-xs);
+  line-height: var(--g);
+  color: var(--ink-5);
+}
+
+/* KPI label */
+.t-kl {
+  font-size: var(--fs-xs);
+  line-height: var(--g);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* KPI value */
+.t-kv {
+  font-size: var(--fs-xl);
+  line-height: var(--g);
+  font-weight: 500;
+  color: var(--c-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+/* KPI sub-text */
+.t-ks {
+  font-size: var(--fs-xs);
+  line-height: var(--g);
+  color: var(--ink-5);
+}
+
+/* KPI unit (smaller, muted) — inline within .t-kv */
+.t-unit {
+  font-size: var(--fs-sm);
+  color: var(--ink-4);
+}
+
+/* Hobby / domain name */
+.t-domain {
+  font-size: var(--fs-xs);
+  line-height: var(--g);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--c-amber);
+}

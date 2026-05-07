@@ -1,0 +1,374 @@
+/* ============================================================
+   nicco-ui / base.css
+   Reset, typography defaults, base element styles.
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--nc-bg-page);
+  font-family: var(--nc-font-body);
+  font-size: 16px;
+  line-height: var(--nc-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--nc-bg-body);
+  color: var(--nc-text-primary);
+  max-width: var(--nc-max-width);
+  margin: 0 auto;
+  line-height: var(--nc-leading-normal);
+}
+
+/* ---- Graph-paper grid mode ----
+   Add .nc-mono to body to lock everything to a true character grid.
+
+   Core principle: ONE coordinate system, measured in ch.
+   - 1 cell = 2ch × 2ch (two chars wide, two chars tall — square)
+   - line-height = 2ch = 1 cell (each line of text = 1 row of the grid)
+   - background-size = 2ch × 2ch (grid lines drawn at char boundaries)
+   - every component dimension is a multiple of --nc-cell
+
+   Why: mixing px and ch (the old approach) creates drift — 2ch at
+   13px SF Mono is 15.65px, but the old grid drew lines at 16px.
+   After 40 cells of text, content slides a full cell off the grid.
+   Using ch for EVERYTHING — including line-height and the background
+   — means content and grid live in the same unit and can't drift.
+   ---- */
+.nc-mono {
+  font-family: var(--nc-font-data);
+  font-size: 13px;
+  /* --nc-cell is set by grid-calibrate.js to the exact pixel width of 2ch
+     at the body font-size. This is the ONLY place the px value is computed,
+     so it doesn't drift when descendants use smaller fonts (badges, etc).
+     Fallback 2ch is correct before JS runs. */
+  --nc-cell: 2ch;
+  line-height: var(--nc-cell);
+  max-width: calc(var(--nc-cell) * 40);
+  padding: 0;
+}
+
+/* Force uniform font across mono descendants. Different font-sizes
+   create different line-box "struts" (intrinsic ascent+descent); if a
+   child's strut exceeds --nc-cell, the row expands and the grid breaks.
+   One size, one strut, one row height. Use weight/color for hierarchy. */
+.nc-mono,
+.nc-mono *:not(svg):not(svg *) {
+  font-family: var(--nc-font-data) !important;
+  font-size: 13px !important;
+}
+
+/* ---- Snap all components to the grid in mono mode ----
+   All dimensions are multiples of --nc-cell (= 2ch).
+   Auto-width inline elements use round(up, .., --nc-cell) so their
+   right edge always lands on a grid line.
+   ---- */
+
+.nc-mono h1, .nc-mono h2, .nc-mono h3,
+.nc-mono h4, .nc-mono h5, .nc-mono h6 {
+  line-height: var(--nc-cell);
+}
+
+.nc-mono h1       { font-size: 13px; margin-bottom: var(--nc-cell); }
+.nc-mono h2       { font-size: 13px; margin-bottom: var(--nc-cell); }
+.nc-mono p        { margin-bottom: var(--nc-cell); }
+.nc-mono ul,
+.nc-mono ol       { padding-left: var(--nc-cell); margin-bottom: var(--nc-cell); }
+.nc-mono li + li  { margin-top: 0; }
+.nc-mono hr       { margin: var(--nc-cell) 0; }
+.nc-mono pre      { padding: var(--nc-cell); }
+.nc-mono code     { padding: 0; }
+
+/* Tabs */
+.nc-mono .nc-tabs    { padding: var(--nc-cell); gap: var(--nc-cell); }
+.nc-mono .nc-tab {
+  padding: 0 var(--nc-cell);
+  height: var(--nc-cell);
+  line-height: var(--nc-cell);
+  border-radius: 0;
+  border: none;
+  display: inline-block;
+  box-sizing: border-box;
+  /* width snapped to cell multiples by grid-calibrate.js */
+}
+.nc-mono .nc-tab.active,
+.nc-mono .nc-tab[aria-selected="true"] {
+  outline: 1px solid var(--nc-accent);
+  outline-offset: -1px;
+}
+
+/* Buttons — -webkit-appearance:none neutralizes Safari's native chrome.
+   Safari ignores height on form controls unless min/max-height are also set,
+   and uses font metrics to position text — hence vertical-align:top. */
+.nc-mono .nc-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0 var(--nc-cell);
+  height: var(--nc-cell);
+  min-height: var(--nc-cell);
+  max-height: var(--nc-cell);
+  line-height: var(--nc-cell);
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  box-sizing: border-box;
+  display: inline-block;
+  vertical-align: top;
+  /* width snapped to cell multiples by grid-calibrate.js */
+}
+.nc-mono .nc-btn-secondary {
+  outline: 1px solid var(--nc-gray-500);
+  outline-offset: -1px;
+}
+.nc-mono .nc-btn-sm  { width: var(--nc-cell); height: var(--nc-cell); padding: 0; border: none; }
+
+/* Badges — line-height governs height so an inline-block badge
+   doesn't push the surrounding line taller than 1 cell. */
+.nc-mono .nc-badge   {
+  padding: 0 calc(var(--nc-cell) / 2);
+  line-height: var(--nc-cell);
+  border-radius: 0;
+  display: inline-block;
+  text-align: center;
+  box-sizing: border-box;
+  /* width snapped to cell multiples by grid-calibrate.js */
+}
+
+/* Tables */
+.nc-mono .nc-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: none;
+}
+.nc-mono .nc-table thead th {
+  padding: 0 var(--nc-cell);
+  height: var(--nc-cell);
+  line-height: var(--nc-cell);
+  font-size: 13px;
+  border: none;
+  border-left: 2px solid var(--nc-table-accent);
+}
+.nc-mono .nc-table thead th:first-child {
+  border-left: 2px solid var(--nc-table-accent);
+}
+.nc-mono .nc-table thead th + th {
+  border-left: none;
+}
+.nc-mono .nc-table tbody th,
+.nc-mono .nc-table tbody td,
+.nc-mono .nc-table tbody tr + tr th,
+.nc-mono .nc-table tbody tr + tr td,
+.nc-mono .nc-table tbody tr:last-child th,
+.nc-mono .nc-table tbody tr:last-child td {
+  padding: 0 var(--nc-cell);
+  height: var(--nc-cell);
+  line-height: var(--nc-cell);
+  font-size: 13px;
+  border: none;
+}
+.nc-mono .nc-table tbody th {
+  border-left: 2px solid var(--nc-table-accent);
+}
+.nc-mono .nc-table tbody tr:hover td,
+.nc-mono .nc-table tbody tr:hover th { background-color: var(--nc-bg-muted); }
+.nc-mono .nc-table tbody tr.selected th { border-left-color: var(--nc-accent); }
+
+/* Cards */
+.nc-mono .nc-card        { border: none; border-radius: 0; }
+.nc-mono .nc-card-header { border: none; padding: var(--nc-cell); }
+.nc-mono .nc-card-body   { padding: var(--nc-cell); }
+.nc-mono .nc-card-footer { border: none; padding: var(--nc-cell); }
+
+/* Stats */
+.nc-mono .nc-stat        { padding: var(--nc-cell); }
+.nc-mono .nc-stat-value  { margin-bottom: 0; }
+
+/* Forms */
+.nc-mono .nc-input,
+.nc-mono .nc-select,
+.nc-mono .nc-textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  padding: 0 var(--nc-cell);
+  height: var(--nc-cell);
+  min-height: var(--nc-cell);
+  max-height: var(--nc-cell);
+  line-height: var(--nc-cell);
+  margin: 0;
+  border: none;
+  outline: 1px solid var(--nc-gray-500);
+  outline-offset: -1px;
+  background: transparent;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+.nc-mono .nc-input:focus,
+.nc-mono .nc-select:focus,
+.nc-mono .nc-textarea:focus {
+  outline-color: var(--nc-accent);
+  box-shadow: none;
+}
+.nc-mono .nc-input[required],
+.nc-mono .nc-select[required] {
+  border-left: none;
+  box-shadow: inset 2px 0 0 var(--nc-warning);
+}
+.nc-mono .nc-label       { margin-bottom: 0; height: var(--nc-cell); line-height: var(--nc-cell); }
+.nc-mono .nc-field       { margin-bottom: var(--nc-cell); }
+
+/* Notices */
+.nc-mono .nc-notice {
+  padding: 0 var(--nc-cell);
+  min-height: var(--nc-cell);
+  line-height: var(--nc-cell);
+  border: none;
+  border-left: 2px solid var(--nc-accent);
+  border-radius: 0;
+  background: none;
+}
+.nc-mono .nc-notice-success { border-left-color: var(--nc-success); }
+.nc-mono .nc-notice-warning { border-left-color: var(--nc-warning); }
+.nc-mono .nc-notice-error   { border-left-color: var(--nc-error); }
+
+/* Nav */
+.nc-mono .nc-nav         { padding: var(--nc-cell); border: none; }
+
+/* Dashboard panels */
+.nc-mono .nc-dashboard   { border: none; }
+.nc-mono .nc-panel       { padding: var(--nc-cell); border: none; }
+
+/* ---- Headings ---- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--nc-weight-semi);
+  line-height: var(--nc-leading-tight);
+}
+
+h1 {
+  font-size: var(--nc-text-xl);
+  margin-bottom: var(--nc-space-4);
+}
+
+h2 {
+  font-size: var(--nc-text-md);
+  margin-bottom: var(--nc-space-2);
+}
+
+h3 {
+  font-size: var(--nc-text-base);
+}
+
+h4 {
+  font-size: var(--nc-text-sm);
+}
+
+/* ---- Body text ---- */
+
+p {
+  margin-bottom: var(--nc-space-3);
+  color: var(--nc-text-secondary);
+  font-size: var(--nc-text-base);
+}
+
+small {
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+}
+
+strong {
+  font-weight: var(--nc-weight-semi);
+}
+
+/* ---- Links ---- */
+
+a {
+  text-decoration: none;
+  color: var(--nc-link);
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--nc-link-hover);
+}
+
+/* ---- Code / data ---- */
+
+code, kbd, samp, .nc-data {
+  font-family: var(--nc-font-data);
+  font-size: 0.9em;
+}
+
+code {
+  background: var(--nc-bg-muted);
+  padding: 0.125em 0.35em;
+  border-radius: var(--nc-radius-sm);
+}
+
+pre {
+  font-family: var(--nc-font-data);
+  background: var(--nc-bg-muted);
+  padding: var(--nc-space-4);
+  border-radius: var(--nc-radius-md);
+  overflow-x: auto;
+  font-size: var(--nc-text-sm);
+  line-height: var(--nc-leading-loose);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ---- Lists ---- */
+
+ul, ol {
+  padding-left: var(--nc-space-6);
+  margin-bottom: var(--nc-space-3);
+}
+
+li {
+  font-size: var(--nc-text-base);
+  color: var(--nc-text-secondary);
+}
+
+li + li {
+  margin-top: var(--nc-space-1);
+}
+
+/* ---- Horizontal rule ---- */
+
+hr {
+  border: none;
+  border-top: 1px dashed var(--nc-border-dashed);
+  margin: var(--nc-space-8) 0;
+}
+
+/* ---- Images ---- */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Selection ---- */
+
+::selection {
+  background: var(--nc-accent);
+  color: var(--nc-accent-text);
+}
+
+/* ---- Tabular numbers for anything with .nc-data ---- */
+
+.nc-data {
+  font-variant-numeric: tabular-nums;
+}

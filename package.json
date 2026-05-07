@@ -1,0 +1,21 @@
+{
+  "name": "gldn-ui",
+  "version": "1.0.0",
+  "description": "CSS design library for GLDN projects",
+  "main": "dist/gldn.css",
+  "style": "dist/gldn.css",
+  "files": [
+    "dist/",
+    "src/"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "dev": "npx serve docs"
+  },
+  "author": "Nicco",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "lightningcss": "^1.25.0"
+  }
+}

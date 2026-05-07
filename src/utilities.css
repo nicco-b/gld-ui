@@ -1,0 +1,39 @@
+/*
+ * GLDN UI — Utilities
+ *
+ * Small single-purpose helpers for color,
+ * alignment, spacing, and number formatting.
+ */
+
+/* ═══════════════════════════════════════════
+   COLOR UTILITIES
+   ═══════════════════════════════════════════ */
+.c-amber  { color: var(--c-amber); }
+.c-green  { color: var(--c-green); }
+.c-red    { color: var(--c-red); }
+.c-ink1   { color: var(--ink-1); }
+.c-ink2   { color: var(--ink-2); }
+.c-ink3   { color: var(--ink-3); }
+.c-ink4   { color: var(--ink-4); }
+.c-ink5   { color: var(--ink-5); }
+
+/* ═══════════════════════════════════════════
+   LAYOUT UTILITIES
+   ═══════════════════════════════════════════ */
+.spread { justify-content: space-between; }
+.end    { text-align: right; justify-self: end; }
+.gap-sm { gap: calc(var(--g) * 0.5); }
+.gap    { gap: var(--g); }
+.gap-lg { gap: calc(var(--g) * 2); }
+
+/* Tabular numbers for columns of amounts */
+.tabnum { font-variant-numeric: tabular-nums; }
+
+/* Amount display */
+.amt {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-amber);
+}
+.amt.in { color: var(--c-green); }
+.amt.al { color: var(--c-red); }

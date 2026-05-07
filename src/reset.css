@@ -1,0 +1,17 @@
+/*
+ * GLDN UI — Reset
+ *
+ * Minimal reset. Just box-sizing, margin, padding,
+ * and base font/color on body.
+ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--ground-page);
+  font-family: var(--font-data);
+  font-size: var(--fs-md);
+  color: var(--ink-1);
+  line-height: var(--g);
+  -webkit-font-smoothing: antialiased;
+}

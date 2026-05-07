@@ -1,0 +1,51 @@
+/*
+ * GLDN UI — Components
+ *
+ * Discrete visual elements: badges, status tags, beacon.
+ */
+
+/* ═══════════════════════════════════════════
+   BADGE — key indicator in panel headers
+   ═══════════════════════════════════════════ */
+.badge-key {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  background: var(--c-amber);
+  color: #fff;
+  padding: 0 8px;
+  height: calc(var(--g) * 0.68);
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-val {
+  font-family: var(--font-label);
+  font-size: var(--fs-lg);
+  color: var(--ink-1);
+}
+
+/* ═══════════════════════════════════════════
+   STATUS TAGS
+   ═══════════════════════════════════════════ */
+.tag-ok   { font-size: var(--fs-xs); letter-spacing: var(--ls-tight); text-transform: uppercase; color: var(--c-green); }
+.tag-warn { font-size: var(--fs-xs); letter-spacing: var(--ls-tight); text-transform: uppercase; color: var(--c-amber); }
+.tag-alert{ font-size: var(--fs-xs); letter-spacing: var(--ls-tight); text-transform: uppercase; color: var(--c-red); }
+
+/* ═══════════════════════════════════════════
+   BEACON — pulsing status dot
+   ═══════════════════════════════════════════ */
+.beacon-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c-green);
+  box-shadow: 0 0 4px rgba(26, 122, 74, 0.4);
+  animation: gldn-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes gldn-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

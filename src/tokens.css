@@ -1,0 +1,69 @@
+/*
+ * GLDN UI — Design Tokens
+ *
+ * Every visual decision lives here.
+ * Change these, everything downstream follows.
+ */
+
+:root {
+  /* ═══════════════════════════════════════════
+     GRID
+     The single most important number.
+     Every height, padding, margin, and spacing
+     in the system is a multiple of this.
+     ═══════════════════════════════════════════ */
+  --g: 22px;
+
+  /* ═══════════════════════════════════════════
+     GROUND — background fills
+     page  = the gutter / default bg
+     fill  = lighter panel tint (the "green/lavender" zone)
+     fill2 = slightly different tint for alternating
+     ═══════════════════════════════════════════ */
+  --ground-page:  #d8d0b0;
+  --ground-fill:  #ede5c8;
+  --ground-fill2: #e6ddb8;
+
+  /* ═══════════════════════════════════════════
+     GRID LINES — drawn as overlay
+     ln  = minor gridline (every 1g)
+     ln5 = major gridline (every 5g)
+     ═══════════════════════════════════════════ */
+  --grid-ln:  rgba(130, 115, 65, 0.16);
+  --grid-ln5: rgba(130, 115, 65, 0.35);
+
+  /* ═══════════════════════════════════════════
+     INK — text colors, dark on light
+     ═══════════════════════════════════════════ */
+  --ink-1: #1a1608;   /* primary — headings, totals       */
+  --ink-2: #4a4030;   /* secondary — table cells, body     */
+  --ink-3: #7a7058;   /* tertiary — descriptions           */
+  --ink-4: #a09878;   /* quaternary — labels, meta         */
+  --ink-5: #c0b898;   /* muted — axis, disabled, faint     */
+
+  /* ═══════════════════════════════════════════
+     ACCENT — semantic colors
+     ═══════════════════════════════════════════ */
+  --c-amber:  #b8860b;  /* primary accent, spending amounts */
+  --c-amber2: #d4a017;  /* brighter amber for badges        */
+  --c-green:  #1a7a4a;  /* income, positive, nominal        */
+  --c-red:    #a02020;  /* alert, overdue, negative          */
+
+  /* ═══════════════════════════════════════════
+     TYPOGRAPHY
+     ═══════════════════════════════════════════ */
+  --font-data:  'IBM Plex Mono', 'SF Mono', 'Menlo', monospace;
+  --font-label: 'EB Garamond', 'Georgia', serif;
+
+  --fs-xs:  9px;
+  --fs-sm:  10px;
+  --fs-md:  11px;
+  --fs-lg:  13px;
+  --fs-xl:  18px;
+  --fs-2xl: 22px;
+
+  --ls-tight:  0.06em;
+  --ls-normal: 0.1em;
+  --ls-wide:   0.18em;
+  --ls-xwide:  0.2em;
+}

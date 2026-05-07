@@ -1,0 +1,235 @@
+/* ============================================================
+   nicco-ui / utilities.css
+   Layout helpers, spacing, text, and the tint overlay.
+   ============================================================ */
+
+
+/* ---- Tint (opt-in) ---- */
+/* Overrides --nc-bg-body so panels, cards, and surfaces all pick up the tint */
+
+.nc-tinted {
+  --nc-bg-page:    var(--nc-tint);
+  --nc-bg-body:    var(--nc-tint);
+  --nc-bg-surface: var(--nc-tint-subtle);
+  --nc-bg-muted:   var(--nc-tint);
+}
+
+.nc-tinted-subtle {
+  --nc-bg-body:    var(--nc-tint-subtle);
+  --nc-bg-surface: var(--nc-white);
+}
+
+
+/* ---- Grid background (opt-in, faint ruled lines) ---- */
+
+.nc-grid-bg {
+  background-image:
+    linear-gradient(var(--nc-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nc-grid-color) 1px, transparent 1px);
+  background-size: var(--nc-grid-size) var(--nc-grid-size);
+}
+
+/* Subtle variant — thinner */
+.nc-grid-bg-subtle {
+  background-image:
+    linear-gradient(var(--nc-grid-color) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, var(--nc-grid-color) 0.5px, transparent 0.5px);
+  background-size: var(--nc-grid-size) var(--nc-grid-size);
+}
+
+
+/* ---- Character-locked grid (mono mode) ----
+   In nc-mono, grid cell = --nc-cell = 2ch, locked to the text.
+   Layers two backgrounds: fine 1-cell lines + major 10-cell lines,
+   like real engineering graph paper.
+   ---- */
+.nc-mono.nc-grid-bg,
+.nc-mono.nc-grid-bg-subtle {
+  --nc-grid-size: var(--nc-cell, 2ch);
+  background-image:
+    /* major grid: every 10 cells, a touch darker */
+    linear-gradient(var(--nc-grid-color-major, var(--nc-grid-color)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nc-grid-color-major, var(--nc-grid-color)) 1px, transparent 1px),
+    /* fine grid: every 1 cell — 1px, not 0.5px: Safari and Chrome
+       round sub-pixel gradient stops to different integer positions,
+       so 0.5px lines drift between browsers. 1px lines land identically. */
+    linear-gradient(var(--nc-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nc-grid-color) 1px, transparent 1px);
+  background-size:
+    calc(var(--nc-cell) * 10) calc(var(--nc-cell) * 10),
+    calc(var(--nc-cell) * 10) calc(var(--nc-cell) * 10),
+    var(--nc-cell) var(--nc-cell),
+    var(--nc-cell) var(--nc-cell);
+}
+
+
+/* ---- Debug overlay ----
+   Toggle .nc-grid-debug to outline every element in red so
+   you can see at a glance which ones aren't snapping to the grid.
+   ---- */
+.nc-grid-debug * {
+  outline: 1px dashed rgba(255, 0, 0, 0.3);
+  outline-offset: -1px;
+}
+
+/* Non-mono modes keep the old px-based background approach */
+
+
+/* ---- Container ---- */
+
+.nc-container {
+  max-width: var(--nc-max-width);
+  margin: 0 auto;
+  padding: 0 var(--nc-space-4);
+}
+
+
+/* ---- Flex ---- */
+
+.nc-flex       { display: flex; }
+.nc-flex-col   { display: flex; flex-direction: column; }
+.nc-flex-wrap  { flex-wrap: wrap; }
+.nc-items-center   { align-items: center; }
+.nc-items-start    { align-items: flex-start; }
+.nc-items-end      { align-items: flex-end; }
+.nc-justify-between { justify-content: space-between; }
+.nc-justify-center  { justify-content: center; }
+.nc-justify-end     { justify-content: flex-end; }
+.nc-flex-1     { flex: 1; }
+
+
+/* ---- Grid (stats / dashboard style) ---- */
+
+.nc-grid {
+  display: grid;
+  gap: var(--nc-space-4);
+}
+
+.nc-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.nc-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.nc-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.nc-grid-auto {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .nc-grid-2,
+  .nc-grid-3,
+  .nc-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---- Gap ---- */
+
+.nc-gap-1  { gap: var(--nc-space-1); }
+.nc-gap-2  { gap: var(--nc-space-2); }
+.nc-gap-3  { gap: var(--nc-space-3); }
+.nc-gap-4  { gap: var(--nc-space-4); }
+.nc-gap-6  { gap: var(--nc-space-6); }
+.nc-gap-8  { gap: var(--nc-space-8); }
+
+
+/* ---- Spacing (margin & padding) ---- */
+
+.nc-p-0  { padding: var(--nc-space-0); }
+.nc-p-2  { padding: var(--nc-space-2); }
+.nc-p-3  { padding: var(--nc-space-3); }
+.nc-p-4  { padding: var(--nc-space-4); }
+.nc-p-6  { padding: var(--nc-space-6); }
+.nc-p-8  { padding: var(--nc-space-8); }
+
+.nc-px-4 { padding-left: var(--nc-space-4); padding-right: var(--nc-space-4); }
+.nc-py-4 { padding-top: var(--nc-space-4); padding-bottom: var(--nc-space-4); }
+.nc-py-8 { padding-top: var(--nc-space-8); padding-bottom: var(--nc-space-8); }
+
+.nc-m-0   { margin: var(--nc-space-0); }
+.nc-mb-2  { margin-bottom: var(--nc-space-2); }
+.nc-mb-4  { margin-bottom: var(--nc-space-4); }
+.nc-mb-6  { margin-bottom: var(--nc-space-6); }
+.nc-mb-8  { margin-bottom: var(--nc-space-8); }
+.nc-mt-4  { margin-top: var(--nc-space-4); }
+.nc-mt-8  { margin-top: var(--nc-space-8); }
+.nc-mx-auto { margin-left: auto; margin-right: auto; }
+
+
+/* ---- Text ---- */
+
+.nc-text-xs   { font-size: var(--nc-text-xs); }
+.nc-text-sm   { font-size: var(--nc-text-sm); }
+.nc-text-base { font-size: var(--nc-text-base); }
+.nc-text-md   { font-size: var(--nc-text-md); }
+.nc-text-lg   { font-size: var(--nc-text-lg); }
+.nc-text-xl   { font-size: var(--nc-text-xl); }
+.nc-text-2xl  { font-size: var(--nc-text-2xl); }
+
+.nc-text-center { text-align: center; }
+.nc-text-right  { text-align: right; }
+.nc-text-left   { text-align: left; }
+
+.nc-text-primary   { color: var(--nc-text-primary); }
+.nc-text-secondary { color: var(--nc-text-secondary); }
+.nc-text-muted     { color: var(--nc-text-muted); }
+.nc-text-faint     { color: var(--nc-text-faint); }
+.nc-text-accent    { color: var(--nc-accent); }
+.nc-text-success   { color: var(--nc-success); }
+.nc-text-warning   { color: var(--nc-warning); }
+.nc-text-error     { color: var(--nc-error); }
+
+.nc-font-data { font-family: var(--nc-font-data); font-variant-numeric: tabular-nums; }
+.nc-font-semi { font-weight: var(--nc-weight-semi); }
+.nc-font-bold { font-weight: var(--nc-weight-bold); }
+
+.nc-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.nc-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ---- Borders ---- */
+
+.nc-border       { border: 1px solid var(--nc-border-light); }
+.nc-border-dashed { border: 1px dashed var(--nc-border-dashed); }
+.nc-border-b     { border-bottom: 1px solid var(--nc-border-light); }
+.nc-border-b-dashed { border-bottom: 1px dashed var(--nc-border-dashed); }
+
+
+/* ---- Backgrounds ---- */
+
+.nc-bg-page    { background: var(--nc-bg-page); }
+.nc-bg-body    { background: var(--nc-bg-body); }
+.nc-bg-surface { background: var(--nc-bg-surface); }
+.nc-bg-muted   { background: var(--nc-bg-muted); }
+
+
+/* ---- Display ---- */
+
+.nc-hidden   { display: none; }
+.nc-block    { display: block; }
+.nc-inline   { display: inline; }
+
+.nc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+
+/* ---- Width ---- */
+
+.nc-w-full { width: 100%; }
+.nc-max-w  { max-width: var(--nc-max-width); }

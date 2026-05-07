@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLDN Ops — Monthly Report Template</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/gldn.css">
+</head>
+<body>
+<div class="g-page">
+
+<!-- ═══════ HEADER ═══════ -->
+<div class="g-fill">
+  <div class="g-sp"></div>
+  <div class="g-row t-sys">GLDN Ops</div>
+  <div class="g-row-2 t-title">Monthly Report</div>
+  <div class="g-row t-sub">{{MONTH}} 1 &ndash; {{LAST_DAY}}, {{YEAR}}</div>
+  <div class="g-row gap-lg">
+    <span class="t-meta">Generated<span class="t-meta-val">{{DATE}}</span></span>
+    <span class="t-meta">Sources<span class="t-meta-val">{{SOURCES}}</span></span>
+  </div>
+  <div class="g-row gap-sm" style="font-size:var(--fs-sm);">
+    <div class="beacon-dot"></div>
+    <span class="c-ink4" style="letter-spacing:.1em;text-transform:uppercase">Status</span>
+    <span class="c-ink3">{{STATUS_LINE}}</span>
+  </div>
+  <div class="g-sp"></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ i. CASH FLOW ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">i</span>
+  <span class="t-section">Cash Flow Summary</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">CASH FLOW</span>
+    <span class="badge-val">{{MONTH}} {{YEAR}}</span>
+  </div>
+  <div class="g-kpi">
+    <div><div class="t-kl">Income</div><div class="t-kv c-green">{{INCOME}}</div><div class="t-ks">{{INCOME_COUNT}} entries</div></div>
+    <div><div class="t-kl">Fixed</div><div class="t-kv">{{FIXED}}</div><div class="t-ks">{{FIXED_COUNT}} bills</div></div>
+    <div><div class="t-kl">Variable</div><div class="t-kv">{{VARIABLE}}</div><div class="t-ks">{{VARIABLE_COUNT}} txns</div></div>
+    <div><div class="t-kl">Net</div><div class="t-kv {{NET_CLASS}}">{{NET}}</div><div class="t-ks">&nbsp;</div></div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- Income table -->
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">INCOME</span>
+    <span class="badge-val">{{INCOME}}</span>
+  </div>
+  <div class="g-cols g-cols-3 t-th"><div>Date</div><div>Source</div><div class="end">Amount</div></div>
+  <!-- {{INCOME_ROWS}} -->
+  <!-- Example row: -->
+  <div class="g-cols g-cols-3 t-td"><div>{{DATE}}</div><div>{{SOURCE}}</div><div class="end amt in">+{{AMOUNT}}</div></div>
+  <!-- End rows -->
+  <div class="g-cols g-cols-3 t-tot"><div></div><div>Total</div><div class="end amt in">+{{INCOME}}</div></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- Fixed costs -->
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">FIXED COSTS</span>
+    <span class="badge-val">Monthly Bills</span>
+  </div>
+  <!-- {{FIXED_ROWS}} -->
+  <!-- Example row: -->
+  <div class="g-row spread t-td"><span>{{BILL_NAME}}</span><span class="amt">{{BILL_AMOUNT}}</span></div>
+  <!-- End rows -->
+  <div class="g-row spread t-tot"><span>Total Fixed</span><span>{{FIXED}}</span></div>
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+
+<!-- ═══════ ii. SPENDING ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">ii</span>
+  <span class="t-section">Variable Spending</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">BY CATEGORY</span>
+    <span class="badge-val">{{VARIABLE}}</span>
+  </div>
+  <div class="g-cols g-cols-cat t-th"><div>Category</div><div class="end">Entries</div><div class="end">Total</div></div>
+  <!-- {{CATEGORY_ROWS}} -->
+  <!-- Example row: -->
+  <div class="g-cols g-cols-cat t-td"><div>{{CATEGORY}}</div><div class="end">{{COUNT}}</div><div class="end amt">{{TOTAL}}</div></div>
+  <!-- End rows -->
+  <div class="g-cols g-cols-cat t-tot"><div>Total</div><div class="end">{{VARIABLE_COUNT}}</div><div class="end amt">{{VARIABLE}}</div></div>
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+
+<!-- ═══════ iii. ENERGY ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">iii</span>
+  <span class="t-section">Energy Monitor</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">DAILY KWH</span>
+    <span class="badge-val">Meter {{METER_ID}}</span>
+    <span class="t-note" style="margin-left:auto;">{{ENERGY_SOURCE}}</span>
+  </div>
+  <div class="g-kpi g-kpi-3">
+    <div><div class="t-kl">Avg Daily</div><div class="t-kv">{{AVG_KWH}}<span class="t-unit"> kWh</span></div><div class="t-ks">{{ENERGY_DAYS}} full days</div></div>
+    <div><div class="t-kl">Peak</div><div class="t-kv c-red">{{PEAK_KWH}}<span class="t-unit"> kWh</span></div><div class="t-ks">{{PEAK_DATE}}</div></div>
+    <div><div class="t-kl">Readings</div><div class="t-kv">{{READING_COUNT}}</div><div class="t-ks">since {{ENERGY_START}}</div></div>
+  </div>
+  <!-- {{ENERGY_BAR_ROWS}} -->
+  <!-- Example row: -->
+  <div class="g-bar-row t-td"><span>{{DAY}}</span><div><div class="g-bar" style="width:{{PCT}}%"></div></div><span class="end amt">{{KWH}}</span></div>
+  <!-- End rows -->
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+
+<!-- ═══════ iv. ACTIVITY ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">iv</span>
+  <span class="t-section">Activity</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">ACTIVITY</span>
+    <span class="badge-val">By Domain</span>
+  </div>
+  <!-- {{ACTIVITY_SPLITS}} -->
+  <!-- Example split: -->
+  <div class="g-split">
+    <div>
+      <div class="g-row t-domain">{{DOMAIN_1}}</div>
+      <div class="g-row spread t-td"><span>{{ITEM}}</span><span class="c-ink4" style="font-size:var(--fs-sm)">{{COST}}</span></div>
+    </div>
+    <div>
+      <div class="g-row t-domain">{{DOMAIN_2}}</div>
+      <div class="g-row spread t-td"><span>{{ITEM}}</span><span class="c-ink4" style="font-size:var(--fs-sm)">{{COST}}</span></div>
+    </div>
+  </div>
+  <!-- End splits -->
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+
+<!-- ═══════ v. VITALS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">v</span>
+  <span class="t-section">Vitals</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">COMPLETED</span>
+    <span class="badge-val">Maintenance Tasks</span>
+  </div>
+  <div class="g-cols g-cols-3 t-th"><div>Date</div><div>Task</div><div class="end">Status</div></div>
+  <!-- {{TASK_ROWS}} -->
+  <!-- Example row: -->
+  <div class="g-cols g-cols-3 t-td"><div>{{DATE}}</div><div>{{TASK}}</div><div class="end tag-ok">Done</div></div>
+  <!-- End rows -->
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+<div class="g-row spread t-note"><span>GLDN OPS &middot; Monthly Report &middot; {{MONTH}} {{YEAR}}</span><span>gldn-ui v1.0</span></div>
+<div class="g-sp"></div>
+
+</div>
+</body>
+</html>

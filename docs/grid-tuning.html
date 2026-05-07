@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLDN UI — Grid Tuning</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/gldn.css">
+<style>
+  .tuning-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #1a1608;
+    color: #c0b898;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .tuning-bar label { display: flex; align-items: center; gap: 6px; }
+  .tuning-bar input[type="range"] { width: 120px; accent-color: #b8860b; }
+  .tuning-bar .val { color: #b8860b; font-weight: 600; min-width: 36px; }
+  .tuning-bar button {
+    background: #b8860b; color: #fff; border: none;
+    padding: 3px 10px; font-family: inherit; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  }
+  .tuning-bar button:hover { background: #d4a017; }
+  body { padding-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="tuning-bar">
+  <span style="color:#b8860b;letter-spacing:0.2em;text-transform:uppercase">Grid Tuning</span>
+  <label>--g <input type="range" id="g-slider" min="16" max="30" step="1" value="22"> <span class="val" id="g-val">22px</span></label>
+  <label>opacity <input type="range" id="opacity-slider" min="0" max="100" step="5" value="16"> <span class="val" id="opacity-val">0.16</span></label>
+  <button id="toggle-grid">Hide Grid</button>
+  <button id="toggle-fills">Hide Fills</button>
+</div>
+
+<div class="g-page">
+
+<!-- Header block -->
+<div class="g-fill">
+  <div class="g-sp"></div>
+  <div class="g-row t-sys">GLDN Ops</div>
+  <div class="g-row-2 t-title">Grid Tuning Playground</div>
+  <div class="g-row t-sub">Adjust --g with the slider &mdash; text stays locked to cells</div>
+  <div class="g-row gap-lg">
+    <span class="t-meta">Grid<span class="t-meta-val" id="g-readout">22px</span></span>
+    <span class="t-meta">Max-width<span class="t-meta-val">800px</span></span>
+  </div>
+  <div class="g-row gap-sm" style="font-size:var(--fs-sm);">
+    <div class="beacon-dot"></div>
+    <span class="c-ink4" style="letter-spacing:.1em;text-transform:uppercase">Status</span>
+    <span class="c-ink3">typography grid-locked</span>
+  </div>
+  <div class="g-sp"></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- Section header -->
+<div class="g-row gap-sm">
+  <span class="t-num">i</span>
+  <span class="t-section">KPI Strip</span>
+</div>
+<div class="g-sp"></div>
+
+<!-- KPI -->
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">METRICS</span>
+    <span class="badge-val">4-Column</span>
+  </div>
+  <div class="g-kpi">
+    <div><div class="t-kl">Revenue</div><div class="t-kv c-green">$7,924<span class="t-unit">.60</span></div><div class="t-ks">15 entries</div></div>
+    <div><div class="t-kl">Fixed</div><div class="t-kv">$3,252<span class="t-unit">.00</span></div><div class="t-ks">6 bills</div></div>
+    <div><div class="t-kl">Variable</div><div class="t-kv">$2,394<span class="t-unit">.75</span></div><div class="t-ks">35 txns</div></div>
+    <div><div class="t-kl">Net</div><div class="t-kv c-green">+$2,277<span class="t-unit">.85</span></div><div class="t-ks">&nbsp;</div></div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- Table -->
+<div class="g-row gap-sm">
+  <span class="t-num">ii</span>
+  <span class="t-section">Table Rows</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">DATA</span>
+    <span class="badge-val">3-Column Grid</span>
+  </div>
+  <div class="g-cols g-cols-3 t-th"><div>Date</div><div>Description</div><div class="end">Amount</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-01</div><div>First entry</div><div class="end amt">$100.00</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-02</div><div>Second entry</div><div class="end amt in">+$250.00</div></div>
+  <div class="g-cols g-cols-3 t-td"><div>03-03</div><div>Third entry with longer text</div><div class="end amt al">-$75.50</div></div>
+  <div class="g-cols g-cols-3 t-tot"><div></div><div>Total</div><div class="end">$274.50</div></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- Bar chart -->
+<div class="g-row gap-sm">
+  <span class="t-num">iii</span>
+  <span class="t-section">Bar Chart</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="badge-key">DAILY KWH</span>
+    <span class="badge-val">Energy</span>
+  </div>
+  <div class="g-bar-row t-td"><span>Mon</span><div><div class="g-bar" style="width:60%"></div></div><span class="end c-ink4">18.5</span></div>
+  <div class="g-bar-row t-td"><span>Tue</span><div><div class="g-bar" style="width:80%"></div></div><span class="end amt">24.8</span></div>
+  <div class="g-bar-row t-td"><span>Wed</span><div><div class="g-bar peak" style="width:100%"></div></div><span class="end amt al">30.8</span></div>
+  <div class="g-bar-row t-td"><span>Thu</span><div><div class="g-bar" style="width:45%"></div></div><span class="end c-ink4">14.0</span></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- Split layout -->
+<div class="g-row gap-sm">
+  <span class="t-num">iv</span>
+  <span class="t-section">Split &amp; Components</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-split">
+    <div>
+      <div class="g-row t-domain">Left Column</div>
+      <div class="g-row spread t-td"><span>Item A</span><span class="c-ink4" style="font-size:var(--fs-sm)">$415</span></div>
+      <div class="g-row spread t-td"><span>Item B</span><span class="c-ink4" style="font-size:var(--fs-sm)">$355</span></div>
+    </div>
+    <div>
+      <div class="g-row t-domain">Right Column</div>
+      <div class="g-row spread t-td"><span>Item C</span><span class="c-ink4" style="font-size:var(--fs-sm)">$12.50</span></div>
+      <div class="g-row spread t-td"><span>Item D</span><span class="c-ink4" style="font-size:var(--fs-sm)">$10.40</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row gap-sm">
+    <span class="tag-ok">Nominal</span>
+    <span class="tag-warn">Warning</span>
+    <span class="tag-alert">Alert</span>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
+      <div class="beacon-dot"></div>
+      <span class="c-ink4" style="font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase">Online</span>
+    </div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+<div class="g-row spread t-note"><span>GLDN UI &mdash; Grid Tuning</span><span>v1.0</span></div>
+<div class="g-sp"></div>
+
+</div>
+
+<script>
+  const root = document.documentElement;
+  const gSlider = document.getElementById('g-slider');
+  const gVal = document.getElementById('g-val');
+  const gReadout = document.getElementById('g-readout');
+  const opSlider = document.getElementById('opacity-slider');
+  const opVal = document.getElementById('opacity-val');
+  const page = document.querySelector('.g-page');
+
+  gSlider.addEventListener('input', () => {
+    const v = gSlider.value;
+    root.style.setProperty('--g', v + 'px');
+    gVal.textContent = v + 'px';
+    gReadout.textContent = v + 'px';
+  });
+
+  opSlider.addEventListener('input', () => {
+    const v = opSlider.value / 100;
+    root.style.setProperty('--grid-ln', `rgba(130, 115, 65, ${v})`);
+    root.style.setProperty('--grid-ln5', `rgba(130, 115, 65, ${Math.min(v * 2.2, 1)})`);
+    opVal.textContent = v.toFixed(2);
+  });
+
+  let gridOn = true;
+  document.getElementById('toggle-grid').addEventListener('click', (e) => {
+    gridOn = !gridOn;
+    if (!gridOn) {
+      page.style.setProperty('--grid-ln', 'transparent');
+      page.style.setProperty('--grid-ln5', 'transparent');
+    } else {
+      page.style.removeProperty('--grid-ln');
+      page.style.removeProperty('--grid-ln5');
+    }
+    e.target.textContent = gridOn ? 'Hide Grid' : 'Show Grid';
+  });
+
+  let fillsOn = true;
+  document.getElementById('toggle-fills').addEventListener('click', (e) => {
+    fillsOn = !fillsOn;
+    document.querySelectorAll('.g-fill,.g-fill2').forEach(el => {
+      el.style.background = fillsOn ? '' : 'transparent';
+    });
+    e.target.textContent = fillsOn ? 'Hide Fills' : 'Show Fills';
+  });
+</script>
+</body>
+</html>

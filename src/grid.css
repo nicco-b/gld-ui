@@ -1,0 +1,155 @@
+/*
+ * GLDN UI — Grid System
+ *
+ * The grid is an OVERLAY drawn on top of everything.
+ * Content sits INSIDE cells, centered vertically.
+ * Fills (background colors) sit UNDER the grid.
+ *
+ * ARCHITECTURE:
+ *   body        → page background color
+ *   .g-page     → content container, position:relative
+ *   .g-page::after → grid overlay (absolute, scrolls with content)
+ *   .g-fill     → lighter background, sits under grid
+ *   .g-row      → one cell tall, content centered inside
+ *
+ * HOW TO TUNE:
+ *   1. Open devtools
+ *   2. Change --g on :root to adjust cell size
+ *   3. If text doesn't center perfectly in cells,
+ *      adjust the font-size or try adding 1-2px to --g
+ *   4. If grid doesn't align to content edges,
+ *      adjust .g-page padding (must be multiples of --g)
+ */
+
+/* ── Page container ── */
+.g-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: calc(var(--g) * 2) var(--g);
+  position: relative;
+}
+
+/* ── Grid overlay ──
+   Absolute so it scrolls with content.
+   z-index high, pointer-events off.
+   This is the ONLY thing that draws gridlines.
+   Touch --grid-ln / --grid-ln5 in tokens to adjust visibility.
+*/
+.g-page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image:
+    /* Major lines (every 5 cells) */
+    linear-gradient(var(--grid-ln5) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ln5) 1px, transparent 1px),
+    /* Minor lines (every cell) */
+    linear-gradient(var(--grid-ln) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ln) 1px, transparent 1px);
+  background-size:
+    calc(var(--g) * 5) calc(var(--g) * 5),
+    calc(var(--g) * 5) calc(var(--g) * 5),
+    var(--g) var(--g),
+    var(--g) var(--g);
+  background-position: 0 0;
+}
+
+/* ── Fills — background color zones ──
+   These sit UNDER the grid overlay.
+   The grid lines draw right over them.
+*/
+.g-fill  { background: var(--ground-fill); }
+.g-fill2 { background: var(--ground-fill2); }
+
+/* ── Row — the universal building block ──
+   Exactly 1 grid cell tall.
+   Flexbox centers content vertically in the cell.
+   Horizontal padding = 1 grid unit.
+*/
+.g-row {
+  height: var(--g);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--g);
+}
+
+/* Multi-cell rows */
+.g-row-2 { height: calc(var(--g) * 2); display: flex; align-items: center; padding: 0 var(--g); }
+.g-row-3 { height: calc(var(--g) * 3); display: flex; align-items: center; padding: 0 var(--g); }
+
+/* Blank spacer — empty cell */
+.g-sp { height: var(--g); }
+
+/* ── Column layouts via CSS grid ──
+   These replace <table>. Each is 1 cell tall.
+   Adjust grid-template-columns to match your data.
+
+   Usage:
+     <div class="g-cols" style="grid-template-columns: 80px 1fr auto;">
+       <div>Date</div>
+       <div>Description</div>
+       <div>Amount</div>
+     </div>
+*/
+.g-cols {
+  display: grid;
+  height: var(--g);
+  align-items: center;
+  padding: 0 var(--g);
+  gap: var(--g);
+}
+
+/* Preset column layouts */
+.g-cols-3 { grid-template-columns: calc(var(--g) * 4) 1fr auto; }
+.g-cols-4 { grid-template-columns: calc(var(--g) * 4) 1fr calc(var(--g) * 5) auto; }
+.g-cols-cat { grid-template-columns: 1fr calc(var(--g) * 3) calc(var(--g) * 5); }
+
+/* ── KPI strip — multi-column, multi-row ──
+   Use inside a .g-fill block.
+*/
+.g-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--g) * 3);
+}
+.g-kpi-3 { grid-template-columns: repeat(3, 1fr); }
+.g-kpi-2 { grid-template-columns: repeat(2, 1fr); }
+
+.g-kpi > div {
+  padding: 0 var(--g);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── 2-column split ── */
+.g-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.g-split > div {
+  padding: 0 var(--g);
+}
+
+/* ── Energy / bar chart row ── */
+.g-bar-row {
+  display: grid;
+  grid-template-columns: calc(var(--g) * 4) 1fr calc(var(--g) * 4);
+  height: var(--g);
+  align-items: center;
+  padding: 0 var(--g);
+}
+
+.g-bar {
+  height: calc(var(--g) * 0.55);
+  background: var(--c-amber);
+  opacity: 0.3;
+}
+.g-bar.peak {
+  background: var(--c-red);
+}

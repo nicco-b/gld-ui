@@ -1,0 +1,588 @@
+/* ============================================================
+   nicco-ui / components.css
+   Reusable UI components.
+   ============================================================ */
+
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.nc-nav {
+  background: var(--nc-bg-surface);
+  padding: var(--nc-space-3) var(--nc-space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--nc-text-base);
+  border-bottom: 1px dashed var(--nc-border-dashed);
+}
+
+.nc-nav-brand {
+  font-weight: var(--nc-weight-semi);
+  color: var(--nc-text-primary);
+}
+
+.nc-nav-links {
+  display: flex;
+  gap: var(--nc-space-4);
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nc-nav-links a {
+  color: var(--nc-text-secondary);
+  font-size: var(--nc-text-base);
+}
+
+.nc-nav-links a:hover {
+  color: var(--nc-text-primary);
+}
+
+
+/* ============================================================
+   TABS
+   ============================================================ */
+
+.nc-tabs {
+  display: flex;
+  gap: var(--nc-space-1);
+  padding: var(--nc-space-2) var(--nc-space-3);
+  background: var(--nc-bg-surface);
+  border-bottom: 1px solid var(--nc-border-light);
+  overflow-x: auto;
+}
+
+.nc-tab {
+  padding: var(--nc-space-1) var(--nc-space-3);
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+  border-radius: var(--nc-radius-full);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+  font-family: inherit;
+}
+
+.nc-tab:hover {
+  color: var(--nc-text-primary);
+  background: var(--nc-bg-muted);
+  text-decoration: none;
+}
+
+.nc-tab.active,
+.nc-tab[aria-selected="true"] {
+  color: var(--nc-accent);
+  border-color: var(--nc-accent);
+  background: var(--nc-bg-body);
+  font-weight: var(--nc-weight-medium);
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.nc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nc-space-2);
+  padding: 6px 18px;
+  font-family: inherit;
+  font-size: var(--nc-text-base);
+  font-weight: var(--nc-weight-semi);
+  line-height: 1;
+  color: var(--nc-accent-text);
+  background: var(--nc-accent);
+  border: 1px solid transparent;
+  border-radius: var(--nc-radius-base);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nc-btn:hover {
+  background: var(--nc-accent-hover);
+  text-decoration: none;
+}
+
+.nc-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Secondary */
+.nc-btn-secondary {
+  background: var(--nc-bg-body);
+  color: var(--nc-accent);
+  border-color: var(--nc-gray-500);
+}
+
+.nc-btn-secondary:hover {
+  background: var(--nc-bg-muted);
+}
+
+/* Ghost */
+.nc-btn-ghost {
+  background: transparent;
+  color: var(--nc-text-secondary);
+  border-color: transparent;
+}
+
+.nc-btn-ghost:hover {
+  background: var(--nc-bg-muted);
+  color: var(--nc-text-primary);
+}
+
+/* Small (compact, pager-style like tinycrate cart btns) */
+.nc-btn-sm {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: var(--nc-text-md);
+  background: var(--nc-bg-muted);
+  color: var(--nc-text-primary);
+  border-color: var(--nc-border-light);
+}
+
+.nc-btn-sm:hover {
+  background: var(--nc-gray-200);
+}
+
+
+/* ============================================================
+   TABLES (hybrid: tinycrate accents + clean grid)
+   ============================================================ */
+
+.nc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--nc-text-base);
+  box-shadow: var(--nc-shadow);
+}
+
+.nc-table thead th {
+  background: var(--nc-bg-surface);
+  padding: var(--nc-space-3) var(--nc-space-4);
+  text-align: left;
+  font-weight: var(--nc-weight-semi);
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-top: 1px dashed var(--nc-border-dashed);
+  border-bottom: 1px solid var(--nc-border-dashed);
+}
+
+/* Left accent stripe on first column header */
+.nc-table thead th:first-child {
+  border-left: 4px solid var(--nc-table-accent);
+}
+
+.nc-table tbody th,
+.nc-table tbody td {
+  padding: var(--nc-space-3) var(--nc-space-4);
+  font-size: var(--nc-text-base);
+}
+
+.nc-table tbody th {
+  text-align: left;
+  font-weight: var(--nc-weight-semi);
+  background: var(--nc-bg-body);
+  border-left: 4px solid var(--nc-table-accent);
+  border-right: 1px solid var(--nc-border-dashed);
+}
+
+.nc-table tbody td {
+  color: var(--nc-text-secondary);
+}
+
+.nc-table tbody tr + tr th,
+.nc-table tbody tr + tr td {
+  border-top: 1px solid var(--nc-border-light);
+}
+
+.nc-table tbody tr:last-child th,
+.nc-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--nc-border-dashed);
+}
+
+.nc-table tbody tr:hover td,
+.nc-table tbody tr:hover th {
+  background-color: var(--nc-bg-surface);
+}
+
+.nc-table tbody tr.selected td,
+.nc-table tbody tr.selected th {
+  background-color: var(--nc-bg-surface);
+  border-left-color: var(--nc-accent);
+}
+
+/* Key-value table variant (like chart reference) */
+.nc-table-kv {
+  box-shadow: none;
+}
+
+.nc-table-kv thead th {
+  border-top: none;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--nc-text-base);
+  color: var(--nc-text-muted);
+}
+
+.nc-table-kv tbody td {
+  font-family: var(--nc-font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+
+.nc-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: var(--nc-text-xs);
+  font-weight: var(--nc-weight-medium);
+  font-family: var(--nc-font-data);
+  border-radius: var(--nc-radius-sm);
+  background: var(--nc-bg-muted);
+  color: var(--nc-text-secondary);
+  white-space: nowrap;
+}
+
+.nc-badge-accent {
+  background: var(--nc-accent);
+  color: var(--nc-accent-text);
+}
+
+.nc-badge-success {
+  background: #e8f5e9;
+  color: var(--nc-success);
+}
+
+.nc-badge-warning {
+  background: #fff3e0;
+  color: var(--nc-warning);
+}
+
+.nc-badge-error {
+  background: #fce4ec;
+  color: var(--nc-error);
+}
+
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+.nc-card {
+  border: 1px solid var(--nc-border-light);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-bg-surface);
+  overflow: hidden;
+}
+
+.nc-card-body {
+  padding: var(--nc-space-4);
+}
+
+.nc-card-header {
+  padding: var(--nc-space-3) var(--nc-space-4);
+  border-bottom: 1px solid var(--nc-border-light);
+  font-weight: var(--nc-weight-semi);
+  font-size: var(--nc-text-base);
+}
+
+.nc-card-footer {
+  padding: var(--nc-space-3) var(--nc-space-4);
+  border-top: 1px solid var(--nc-border-light);
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+}
+
+
+/* ============================================================
+   STAT CARDS (like tinycrate .stat-card)
+   ============================================================ */
+
+.nc-stat {
+  background: var(--nc-bg-surface);
+  padding: var(--nc-space-6);
+  border-radius: var(--nc-radius-md);
+  text-align: center;
+}
+
+.nc-stat-value {
+  font-family: var(--nc-font-data);
+  font-size: var(--nc-text-2xl);
+  font-weight: var(--nc-weight-semi);
+  font-variant-numeric: tabular-nums;
+  color: var(--nc-text-primary);
+  margin-bottom: var(--nc-space-2);
+}
+
+.nc-stat-label {
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+
+/* ============================================================
+   CHART FRAME (from reference image)
+   ============================================================ */
+
+.nc-chart-frame {
+  padding: var(--nc-space-4);
+  border: 1px solid var(--nc-border-light);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-bg-body);
+}
+
+.nc-chart-frame .nc-label {
+  font-size: var(--nc-text-sm);
+  font-weight: var(--nc-weight-semi);
+  color: var(--nc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--nc-space-1);
+}
+
+.nc-chart-frame .nc-value {
+  font-family: var(--nc-font-data);
+  font-size: var(--nc-text-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--nc-text-primary);
+  margin-bottom: var(--nc-space-4);
+}
+
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+
+.nc-input,
+.nc-select,
+.nc-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: var(--nc-text-base);
+  color: var(--nc-text-primary);
+  background: var(--nc-bg-body);
+  border: 1px solid var(--nc-gray-500);
+  border-radius: var(--nc-radius-base);
+}
+
+.nc-input:focus,
+.nc-select:focus,
+.nc-textarea:focus {
+  outline: none;
+  border-color: var(--nc-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--nc-accent) 20%, transparent);
+}
+
+.nc-input::placeholder {
+  color: var(--nc-text-faint);
+}
+
+.nc-label {
+  display: block;
+  font-size: var(--nc-text-sm);
+  font-weight: var(--nc-weight-medium);
+  color: var(--nc-text-secondary);
+  margin-bottom: var(--nc-space-1);
+}
+
+.nc-input[required],
+.nc-select[required] {
+  border-left: 3px solid var(--nc-warning);
+}
+
+.nc-field {
+  margin-bottom: var(--nc-space-4);
+}
+
+
+/* ============================================================
+   SKELETON LOADERS
+   ============================================================ */
+
+@keyframes nc-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+.nc-skeleton {
+  background: var(--nc-gray-150);
+  border-radius: var(--nc-radius-md);
+  animation: nc-pulse 1.5s ease-in-out infinite;
+}
+
+.nc-skeleton-line {
+  height: 16px;
+  width: 80%;
+  margin-bottom: var(--nc-space-1);
+}
+
+.nc-skeleton-line-sm {
+  height: 12px;
+  width: 60%;
+}
+
+.nc-skeleton-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+/* Stagger animation on adjacent skeletons */
+.nc-skeleton:nth-child(2) { animation-delay: 0.15s; }
+.nc-skeleton:nth-child(3) { animation-delay: 0.3s; }
+.nc-skeleton:nth-child(4) { animation-delay: 0.45s; }
+
+
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+
+.nc-divider {
+  border: none;
+  border-top: 1px dashed var(--nc-border-dashed);
+  margin: var(--nc-space-8) 0;
+}
+
+
+/* ============================================================
+   NOTICE / CALLOUT
+   ============================================================ */
+
+.nc-notice {
+  background: var(--nc-bg-muted);
+  padding: var(--nc-space-4);
+  border-radius: var(--nc-radius-md);
+  border-left: 4px solid var(--nc-accent);
+  font-size: var(--nc-text-base);
+  color: var(--nc-text-secondary);
+}
+
+.nc-notice-success { border-left-color: var(--nc-success); }
+.nc-notice-warning { border-left-color: var(--nc-warning); }
+.nc-notice-error   { border-left-color: var(--nc-error); }
+
+
+/* ============================================================
+   DASHBOARD PANEL
+   Grid-based layout container — the reference "cells" look.
+   ============================================================ */
+
+.nc-dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--nc-border-dashed);
+  background: var(--nc-bg-body);
+}
+
+.nc-panel {
+  padding: var(--nc-space-4);
+  border-bottom: 1px solid var(--nc-border-light);
+  position: relative;
+}
+
+.nc-panel:last-child {
+  border-bottom: none;
+}
+
+/* Panel header row (label + value on one line) */
+.nc-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--nc-space-3);
+  gap: var(--nc-space-4);
+}
+
+.nc-panel-label {
+  font-size: var(--nc-text-xs);
+  font-weight: var(--nc-weight-semi);
+  color: var(--nc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nc-panel-value {
+  font-family: var(--nc-font-data);
+  font-size: var(--nc-text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--nc-text-primary);
+}
+
+/* Two-column dashboard */
+.nc-dashboard-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.nc-dashboard-2 .nc-panel {
+  border-right: 1px solid var(--nc-border-light);
+}
+
+.nc-dashboard-2 .nc-panel:nth-child(2n) {
+  border-right: none;
+}
+
+/* Span full width in a multi-column dashboard */
+.nc-panel-full {
+  grid-column: 1 / -1;
+}
+
+/* Sidebar layout (narrow left col, wide right) */
+.nc-dashboard-sidebar {
+  grid-template-columns: minmax(160px, 220px) 1fr;
+}
+
+.nc-dashboard-sidebar .nc-panel {
+  border-right: 1px solid var(--nc-border-light);
+}
+
+.nc-dashboard-sidebar .nc-panel:nth-child(2n) {
+  border-right: none;
+}
+
+@media (max-width: 640px) {
+  .nc-dashboard-2,
+  .nc-dashboard-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .nc-dashboard-2 .nc-panel,
+  .nc-dashboard-sidebar .nc-panel {
+    border-right: none;
+  }
+}
+
+
+/* ============================================================
+   ROMAN NUMERAL / INDEX MARKERS (from the chart reference)
+   ============================================================ */
+
+.nc-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: var(--nc-text-xs);
+  font-family: var(--nc-font-data);
+  font-weight: var(--nc-weight-semi);
+  color: var(--nc-text-muted);
+  background: var(--nc-bg-muted);
+  border-radius: var(--nc-radius-sm);
+}

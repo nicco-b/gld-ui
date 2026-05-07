@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLDN UI — Tokens</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/gldn.css">
+<style>
+  .swatch {
+    display: inline-block;
+    width: calc(var(--g) * 2);
+    height: calc(var(--g) * 2);
+    border: 1px solid var(--grid-ln5);
+  }
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    height: calc(var(--g) * 3);
+    padding: 0 var(--g);
+    gap: var(--g);
+  }
+  .swatch-label {
+    font-size: var(--fs-xs);
+    color: var(--ink-4);
+    letter-spacing: var(--ls-normal);
+    text-transform: uppercase;
+    width: calc(var(--g) * 6);
+  }
+  .swatch-hex {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .type-specimen {
+    padding: 0 var(--g);
+    height: calc(var(--g) * 2);
+    display: flex;
+    align-items: center;
+    gap: var(--g);
+  }
+  .type-specimen .spec-label {
+    font-size: var(--fs-xs);
+    color: var(--ink-4);
+    letter-spacing: var(--ls-normal);
+    text-transform: uppercase;
+    min-width: calc(var(--g) * 5);
+  }
+</style>
+</head>
+<body>
+<div class="g-page">
+
+<div class="g-fill">
+  <div class="g-sp"></div>
+  <div class="g-row t-sys">GLDN UI</div>
+  <div class="g-row-2 t-title">Design Tokens</div>
+  <div class="g-row t-sub">Color swatches, type specimens, spacing</div>
+  <div class="g-sp"></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ GROUND COLORS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">i</span>
+  <span class="t-section">Ground Colors</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="swatch-row">
+    <div class="swatch" style="background:#d8d0b0"></div>
+    <div class="swatch-label">ground-page</div>
+    <div class="swatch-hex">#d8d0b0</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#ede5c8"></div>
+    <div class="swatch-label">ground-fill</div>
+    <div class="swatch-hex">#ede5c8</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#e6ddb8"></div>
+    <div class="swatch-label">ground-fill2</div>
+    <div class="swatch-hex">#e6ddb8</div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ INK HIERARCHY ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">ii</span>
+  <span class="t-section">Ink Hierarchy</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="swatch-row">
+    <div class="swatch" style="background:#1a1608"></div>
+    <div class="swatch-label">ink-1</div>
+    <div class="swatch-hex">#1a1608 — primary, headings</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#4a4030"></div>
+    <div class="swatch-label">ink-2</div>
+    <div class="swatch-hex">#4a4030 — secondary, body</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#7a7058"></div>
+    <div class="swatch-label">ink-3</div>
+    <div class="swatch-hex">#7a7058 — tertiary, descriptions</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#a09878"></div>
+    <div class="swatch-label">ink-4</div>
+    <div class="swatch-hex">#a09878 — quaternary, labels</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#c0b898"></div>
+    <div class="swatch-label">ink-5</div>
+    <div class="swatch-hex">#c0b898 — muted, disabled</div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ ACCENT COLORS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">iii</span>
+  <span class="t-section">Accent Colors</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="swatch-row">
+    <div class="swatch" style="background:#b8860b"></div>
+    <div class="swatch-label">c-amber</div>
+    <div class="swatch-hex">#b8860b — primary accent, spending</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#d4a017"></div>
+    <div class="swatch-label">c-amber2</div>
+    <div class="swatch-hex">#d4a017 — bright amber, badges</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#1a7a4a"></div>
+    <div class="swatch-label">c-green</div>
+    <div class="swatch-hex">#1a7a4a — income, positive</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:#a02020"></div>
+    <div class="swatch-label">c-red</div>
+    <div class="swatch-hex">#a02020 — alert, overdue</div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ GRID LINES ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">iv</span>
+  <span class="t-section">Grid Lines</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="swatch-row">
+    <div class="swatch" style="background:rgba(130,115,65,0.16)"></div>
+    <div class="swatch-label">grid-ln</div>
+    <div class="swatch-hex">rgba(130, 115, 65, 0.16) — minor</div>
+  </div>
+  <div class="swatch-row">
+    <div class="swatch" style="background:rgba(130,115,65,0.35)"></div>
+    <div class="swatch-label">grid-ln5</div>
+    <div class="swatch-hex">rgba(130, 115, 65, 0.35) — major</div>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ TYPE SPECIMENS ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">v</span>
+  <span class="t-section">Typography</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">Font stacks</div>
+  <div class="type-specimen">
+    <span class="spec-label">font-data</span>
+    <span style="font-family:var(--font-data)">IBM Plex Mono 400 — ABCDEFghijkl 0123456789 $1,234.56</span>
+  </div>
+  <div class="type-specimen">
+    <span class="spec-label">font-data 500</span>
+    <span style="font-family:var(--font-data);font-weight:500">IBM Plex Mono 500 — ABCDEFghijkl 0123456789 $1,234.56</span>
+  </div>
+  <div class="type-specimen">
+    <span class="spec-label">font-data 600</span>
+    <span style="font-family:var(--font-data);font-weight:600">IBM Plex Mono 600 — ABCDEFghijkl 0123456789 $1,234.56</span>
+  </div>
+  <div class="type-specimen">
+    <span class="spec-label">font-label</span>
+    <span style="font-family:var(--font-label);font-size:var(--fs-xl)">EB Garamond 400 — ABCDEFghijkl 0123456789</span>
+  </div>
+  <div class="type-specimen">
+    <span class="spec-label">font-label i</span>
+    <span style="font-family:var(--font-label);font-size:var(--fs-xl);font-style:italic">EB Garamond Italic — ABCDEFghijkl 0123456789</span>
+  </div>
+</div>
+
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">Font size scale</div>
+  <div class="type-specimen"><span class="spec-label">fs-xs (9px)</span><span style="font-size:var(--fs-xs)">The quick brown fox jumps over the lazy dog</span></div>
+  <div class="type-specimen"><span class="spec-label">fs-sm (10px)</span><span style="font-size:var(--fs-sm)">The quick brown fox jumps over the lazy dog</span></div>
+  <div class="type-specimen"><span class="spec-label">fs-md (11px)</span><span style="font-size:var(--fs-md)">The quick brown fox jumps over the lazy dog</span></div>
+  <div class="type-specimen"><span class="spec-label">fs-lg (13px)</span><span style="font-size:var(--fs-lg)">The quick brown fox jumps over the lazy dog</span></div>
+  <div class="type-specimen"><span class="spec-label">fs-xl (18px)</span><span style="font-size:var(--fs-xl)">The quick brown fox jumps over the lazy dog</span></div>
+  <div class="type-specimen"><span class="spec-label">fs-2xl (22px)</span><span style="font-size:var(--fs-2xl);font-family:var(--font-label)">The quick brown fox jumps</span></div>
+</div>
+
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">Letter-spacing scale</div>
+  <div class="type-specimen"><span class="spec-label">ls-tight</span><span style="letter-spacing:var(--ls-tight);text-transform:uppercase;font-size:var(--fs-xs)">ls-tight 0.06em — TAG OK</span></div>
+  <div class="type-specimen"><span class="spec-label">ls-normal</span><span style="letter-spacing:var(--ls-normal);text-transform:uppercase;font-size:var(--fs-xs)">ls-normal 0.1em — TABLE HEADER</span></div>
+  <div class="type-specimen"><span class="spec-label">ls-wide</span><span style="letter-spacing:var(--ls-wide);text-transform:uppercase;font-size:var(--fs-sm)">ls-wide 0.18em — SECTION</span></div>
+  <div class="type-specimen"><span class="spec-label">ls-xwide</span><span style="letter-spacing:var(--ls-xwide);text-transform:uppercase;font-size:var(--fs-xs)">ls-xwide 0.2em — SYSTEM LABEL</span></div>
+</div>
+
+<div class="g-sp"></div>
+
+<!-- ═══════ SPACING ═══════ -->
+<div class="g-row gap-sm">
+  <span class="t-num">vi</span>
+  <span class="t-section">Spacing</span>
+</div>
+<div class="g-sp"></div>
+
+<div class="g-fill">
+  <div class="g-row t-th">Grid unit: --g = 22px</div>
+  <div class="g-row t-td">All spacing is a multiple of --g</div>
+  <div class="g-row gap-lg t-td">
+    <span class="c-ink4" style="font-size:var(--fs-xs)">1g = 22px</span>
+    <span class="c-ink4" style="font-size:var(--fs-xs)">2g = 44px</span>
+    <span class="c-ink4" style="font-size:var(--fs-xs)">3g = 66px</span>
+    <span class="c-ink4" style="font-size:var(--fs-xs)">5g = 110px</span>
+  </div>
+  <div class="g-row t-th">Gap utilities</div>
+  <div class="g-row gap-sm t-td"><span class="c-ink4" style="font-size:var(--fs-xs)">gap-sm</span><span>A</span><span>B</span><span>C</span></div>
+  <div class="g-row gap t-td"><span class="c-ink4" style="font-size:var(--fs-xs)">gap</span><span>A</span><span>B</span><span>C</span></div>
+  <div class="g-row gap-lg t-td"><span class="c-ink4" style="font-size:var(--fs-xs)">gap-lg</span><span>A</span><span>B</span><span>C</span></div>
+</div>
+
+<div class="g-sp"></div>
+<div class="g-sp"></div>
+<div class="g-row spread t-note"><span>GLDN UI &mdash; Design Tokens</span><span>v1.0</span></div>
+<div class="g-sp"></div>
+
+</div>
+</body>
+</html>
